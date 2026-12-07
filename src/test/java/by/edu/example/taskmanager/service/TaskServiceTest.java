@@ -84,12 +84,12 @@ class TaskServiceTest {
 
     @Test
     void findByIdThrowsForUnknownTask() {
-        assertThrows(TaskNotFoundException.class, () -> service.findById(999L));
+        assertThrows(TaskNotFoundException.class, () -> service.findById(0));
     }
 
     @Test
     void changeStatusPreservesPriority() {
-        Task created = service.create("Review reportы", "", TaskPriority.HIGH);
+        Task created = service.create("Review report", "", TaskPriority.HIGH);
         Task updated = service.changeStatus(created.id(), TaskStatus.IN_PROGRESS);
         assertEquals(TaskStatus.IN_PROGRESS, updated.status());
         assertEquals(TaskPriority.HIGH, updated.priority());
