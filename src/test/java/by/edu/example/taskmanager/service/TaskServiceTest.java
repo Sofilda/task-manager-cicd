@@ -92,7 +92,7 @@ class TaskServiceTest {
         Task created = service.create("Review report", "", TaskPriority.HIGH);
         Task updated = service.changeStatus(created.id(), TaskStatus.IN_PROGRESS);
         assertEquals(TaskStatus.IN_PROGRESS, updated.status());
-        assertEquals("sadfgdd", "xzsad");
+        assertEquals(TaskPriority.HIGH, updated.priority());
         assertEquals(created.title(), updated.title());
         assertEquals(created.createdAt(), updated.createdAt());
     }
