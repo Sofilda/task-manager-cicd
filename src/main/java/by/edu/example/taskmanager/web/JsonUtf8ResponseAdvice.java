@@ -11,7 +11,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
 import java.nio.charset.StandardCharsets;
 
-/** Добавляет charset=UTF-8 в JSON-ответы (нужно, например, Windows PowerShell 5.1). */
+
 @RestControllerAdvice
 public class JsonUtf8ResponseAdvice implements ResponseBodyAdvice<Object> {
 

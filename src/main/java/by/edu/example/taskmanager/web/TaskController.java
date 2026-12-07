@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.net.URI;
 import java.util.List;
 
-/** REST API управления задачами и их приоритетами. */
 @RestController
 @RequestMapping("/api/tasks")
 public class TaskController {
@@ -31,7 +30,6 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    /** Без параметра возвращает все задачи; с priority — только выбранный приоритет. */
     @GetMapping
     public List<Task> findAll(@RequestParam(required = false) TaskPriority priority) {
         return priority == null ? taskService.findAll() : taskService.findByPriority(priority);
